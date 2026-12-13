@@ -1,0 +1,969 @@
+/* Base Reset & Document Polarity */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--poly-surface-0);
+  color: var(--poly-ink-primary);
+  font-family: var(--poly-font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--poly-surface-0);
+  color: var(--poly-ink-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Subtle 35mm Chiaroscuro Film Grain */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Skip Link & Keyboard Focus Ring */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 12px 18px;
+  background: var(--poly-ink-primary);
+  color: var(--poly-surface-0);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: var(--poly-radius-inner);
+  transform: translateY(-160%);
+  transition: transform var(--poly-dur-fast) var(--poly-ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--poly-accent);
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--poly-accent);
+  outline-offset: 3px;
+}
+
+/* Shared Equal-Edge Container */
+.wrap {
+  width: 100%;
+  max-width: var(--wrap-max);
+  margin-inline: auto;
+  padding-inline: var(--wrap-pad);
+}
+
+/* Tabular Numerics & Typography Helpers */
+.poly-mono {
+  font-family: var(--poly-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.kicker {
+  display: inline-block;
+  font-family: var(--poly-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--poly-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.display-title {
+  font-family: var(--poly-font-display);
+  font-weight: 500;
+  letter-spacing: var(--poly-tracking-display);
+  line-height: 0.96;
+}
+
+.display-title em {
+  font-style: italic;
+  color: var(--poly-ink-primary);
+}
+
+.lead {
+  font-size: var(--poly-text-body);
+  color: var(--poly-ink-secondary);
+  max-width: 58ch;
+  line-height: 1.68;
+}
+
+/* Architectural Buttons (Zero 999px Pills, 50ms Tactile Depress) */
+.poly-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 22px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: var(--poly-radius-inner);
+  border: var(--poly-border-width) solid var(--poly-border-strong);
+  background-color: var(--poly-surface-1);
+  color: var(--poly-ink-primary);
+  font-variant-numeric: tabular-nums;
+  transition:
+    transform var(--poly-dur-press) var(--poly-ease-out),
+    background-color var(--poly-dur-fast) ease,
+    border-color var(--poly-dur-fast) ease,
+    color var(--poly-dur-fast) ease;
+}
+
+.poly-btn:hover {
+  border-color: var(--poly-ink-primary);
+  background-color: var(--poly-surface-2);
+}
+
+.poly-btn:active {
+  transform: scale(0.97) translateY(1px);
+}
+
+.poly-btn--primary {
+  background-color: var(--poly-accent);
+  border-color: var(--poly-accent);
+  color: var(--poly-accent-ink);
+}
+
+.poly-btn--primary:hover {
+  background-color: #df2635;
+  border-color: #df2635;
+}
+
+.poly-btn[aria-pressed="true"] {
+  background-color: var(--poly-ink-primary);
+  border-color: var(--poly-ink-primary);
+  color: var(--poly-surface-0);
+}
+
+/* Header & Reading Progress Hairline */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  height: var(--nav-h);
+  background-color: var(--poly-surface-3);
+  backdrop-filter: blur(12px);
+  border-bottom: var(--poly-border-width) solid var(--poly-border-subtle);
+}
+
+.site-header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-family: var(--poly-font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark__emblem {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--poly-accent);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.site-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.85rem;
+  color: var(--poly-ink-secondary);
+  transition: color var(--poly-dur-fast) ease;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 1px;
+  background-color: var(--poly-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--poly-dur-med) var(--poly-ease-out);
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="true"] {
+  color: var(--poly-ink-primary);
+}
+
+.site-nav a:hover::after,
+.site-nav a[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+.progress-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: transparent;
+  overflow: hidden;
+}
+
+.progress-rail__fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--poly-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   1. HERO — Multi-Plane Parallax Scrolling
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding-top: calc(var(--nav-h) + clamp(2rem, 5vh, 4rem));
+  padding-bottom: clamp(3rem, 7vh, 5.5rem);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--poly-surface-0);
+}
+
+.hero__ambient {
+  position: absolute;
+  inset: -12% -6%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(65% 55% at 72% 38%, rgba(200, 30, 43, 0.14), transparent 70%),
+    radial-gradient(50% 50% at 20% 78%, rgba(43, 76, 126, 0.16), transparent 72%);
+  will-change: transform;
+}
+
+.hero__web-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.22;
+  will-change: transform;
+}
+
+.hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hero__title {
+  font-size: var(--poly-text-hero);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.hero__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: var(--poly-border-width) solid var(--poly-border-subtle);
+}
+
+.fact-item__val {
+  display: block;
+  font-family: var(--poly-font-mono);
+  font-size: 1.1rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--poly-ink-primary);
+}
+
+.fact-item__label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--poly-ink-muted);
+  margin-top: 2px;
+}
+
+.hero__visual {
+  position: relative;
+  will-change: transform;
+}
+
+.cinema-plate {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--poly-radius-inner);
+  background-color: var(--poly-surface-1);
+  box-shadow: var(--poly-shadow-plate);
+}
+
+.cinema-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.01);
+  transition: transform 650ms var(--poly-ease-out);
+}
+
+.cinema-plate:hover img {
+  transform: scale(1.03);
+}
+
+.hero__plate {
+  aspect-ratio: 16 / 10;
+}
+
+.hero__skyline-accent {
+  position: absolute;
+  right: -18px;
+  bottom: -22px;
+  width: 44%;
+  height: 44%;
+  border-right: var(--poly-border-width) solid rgba(200, 30, 43, 0.42);
+  border-bottom: var(--poly-border-width) solid rgba(200, 30, 43, 0.42);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ==========================================================================
+   2. REVERSIBLE MORPH — Peter Parker <-> Spider-Man Scrollytelling
+   ========================================================================== */
+.morph-section {
+  position: relative;
+  background-color: var(--poly-surface-1);
+  border-top: var(--poly-border-width) solid var(--poly-border-subtle);
+  border-bottom: var(--poly-border-width) solid var(--poly-border-subtle);
+}
+
+.morph-stage {
+  min-height: 100svh;
+  padding-block: calc(var(--nav-h) + 28px) clamp(2.5rem, 6vh, 4.5rem);
+  display: flex;
+  align-items: center;
+}
+
+.morph-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.morph-portrait-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  margin-inline: auto;
+  padding: var(--poly-card-pad);
+  border-radius: var(--poly-radius-outer);
+  background-color: var(--poly-surface-2);
+  border: var(--poly-border-width) solid var(--poly-border-subtle);
+}
+
+.morph-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--poly-radius-inner);
+  background-color: var(--poly-surface-0);
+}
+
+.morph-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.morph-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.morph-layer--spidey {
+  clip-path: polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%);
+  will-change: clip-path;
+}
+
+.morph-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--poly-accent) 25%,
+    var(--poly-ink-primary) 50%,
+    var(--poly-accent) 75%,
+    transparent 100%
+  );
+  box-shadow: 0 0 22px rgba(200, 30, 43, 0.75);
+  transform: translateX(0%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.morph-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.morph-copy h2 {
+  font-size: var(--poly-text-h2);
+}
+
+.morph-panels {
+  position: relative;
+  min-height: 170px;
+}
+
+.morph-panel {
+  transition: opacity var(--poly-dur-med) var(--poly-ease-out), transform var(--poly-dur-med) var(--poly-ease-out);
+}
+
+.morph-panel[data-state="inactive"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+.morph-panel[data-state="active"] {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.morph-panel h3 {
+  font-family: var(--poly-font-display);
+  font-size: var(--poly-text-h3);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.morph-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: var(--poly-border-width) solid var(--poly-border-subtle);
+}
+
+.morph-controls__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.morph-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.morph-slider {
+  flex: 1;
+  height: 4px;
+  appearance: none;
+  background: var(--poly-surface-2);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.morph-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--poly-accent);
+  border: 1px solid var(--poly-ink-primary);
+}
+
+.morph-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--poly-accent);
+  border: 1px solid var(--poly-ink-primary);
+}
+
+.morph-meter {
+  font-family: var(--poly-font-mono);
+  font-size: 0.78rem;
+  color: var(--poly-ink-secondary);
+  font-variant-numeric: tabular-nums;
+  min-width: 44px;
+  text-align: right;
+}
+
+/* ==========================================================================
+   3. BIOGRAPHY CHAPTERS — Scroll-Triggered Curtain Unmasking
+   ========================================================================== */
+.chronicle-section {
+  padding-block: clamp(4.5rem, 11vh, 8.5rem);
+  background-color: var(--poly-surface-0);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+  margin-bottom: clamp(3rem, 7vh, 5.5rem);
+  padding-bottom: 24px;
+  border-bottom: var(--poly-border-width) solid var(--poly-border-subtle);
+}
+
+.section-head h2 {
+  font-size: var(--poly-text-h2);
+  margin-top: 10px;
+}
+
+.chapters-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.5rem, 8vh, 6rem);
+}
+
+.chapter-row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3.5vw, 3.5rem);
+  align-items: start;
+  padding-top: clamp(2rem, 4vh, 3rem);
+  border-top: var(--poly-border-width) solid var(--poly-border-subtle);
+}
+
+.chapter-row__year {
+  font-family: var(--poly-font-mono);
+  font-size: 0.85rem;
+  color: var(--poly-accent);
+  font-variant-numeric: tabular-nums;
+  padding-top: 6px;
+}
+
+.chapter-row__title {
+  font-family: var(--poly-font-display);
+  font-size: var(--poly-text-h3);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--poly-ink-primary);
+}
+
+.chapter-row__text {
+  color: var(--poly-ink-secondary);
+  font-size: var(--poly-text-body);
+  line-height: 1.72;
+}
+
+.chapter-row__quote {
+  margin-top: 14px;
+  padding-left: 16px;
+  border-left: 2px solid var(--poly-accent);
+  font-family: var(--poly-font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--poly-ink-primary);
+}
+
+/* Curtain Reveal Utility (compositor-only clip-path & transform) */
+.reveal-curtain {
+  clip-path: inset(0% 0% 0% 0%);
+  will-change: clip-path, transform;
+}
+
+/* ==========================================================================
+   4. THREE VARIANTS — Pinned Horizontal Scroll Track
+   ========================================================================== */
+.variants-section {
+  position: relative;
+  background-color: var(--poly-surface-1);
+  border-top: var(--poly-border-width) solid var(--poly-border-subtle);
+  border-bottom: var(--poly-border-width) solid var(--poly-border-subtle);
+  overflow-x: clip;
+}
+
+.variants-pin {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: calc(var(--nav-h) + 16px) 24px;
+}
+
+.variants-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(1rem, 2.4vh, 1.75rem);
+}
+
+.variants-header h2 {
+  font-size: clamp(1.75rem, 2.8vw + 0.4rem, 2.9rem);
+  margin-top: 6px;
+}
+
+.variants-track-viewport {
+  width: 100%;
+  overflow: visible;
+}
+
+.variants-track {
+  display: flex;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding-inline: var(--wrap-pad);
+  will-change: transform;
+}
+
+.variant-slide {
+  flex: 0 0 min(80vw, 1020px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  padding: clamp(1.1rem, 2vw, 1.75rem);
+  background-color: var(--poly-surface-0);
+  border: var(--poly-border-width) solid var(--poly-border-subtle);
+  border-top: 2px solid var(--era-accent, var(--poly-accent));
+  border-radius: var(--poly-radius-outer);
+}
+
+.variant-slide__plate {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--poly-radius-inner);
+}
+
+.variant-slide__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.variant-slide__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: var(--poly-font-mono);
+  font-size: 0.78rem;
+  color: var(--era-accent, var(--poly-accent));
+  font-variant-numeric: tabular-nums;
+}
+
+.variant-slide__name {
+  font-family: var(--poly-font-display);
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 500;
+  line-height: 1.04;
+}
+
+.variant-slide__arc {
+  font-size: 0.96rem;
+  color: var(--poly-ink-secondary);
+  line-height: 1.66;
+}
+
+.variant-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: var(--poly-border-width) solid var(--poly-border-subtle);
+}
+
+.variant-specs dt {
+  font-family: var(--poly-font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--poly-ink-muted);
+}
+
+.variant-specs dd {
+  font-size: 0.88rem;
+  color: var(--poly-ink-primary);
+  margin-top: 2px;
+}
+
+.variants-progress {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.variants-progress__bar {
+  flex: 1;
+  height: 2px;
+  background-color: var(--poly-border-subtle);
+  overflow: hidden;
+}
+
+.variants-progress__fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--poly-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   5. SATU BENANG MERAH & DOOMSDAY HORIZON
+   ========================================================================== */
+.thread-section {
+  position: relative;
+  padding-block: clamp(5rem, 12vh, 9rem);
+  background-color: var(--poly-surface-0);
+  overflow: hidden;
+}
+
+.thread-plate-wrap {
+  margin-block: clamp(2rem, 5vh, 3.5rem);
+}
+
+.thread-plate {
+  aspect-ratio: 16 / 9;
+  max-height: 68vh;
+  width: 100%;
+}
+
+.thread-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: clamp(2.5rem, 5vh, 4rem);
+  padding-top: clamp(2rem, 4vh, 3rem);
+  border-top: var(--poly-border-width) solid var(--poly-border-subtle);
+}
+
+.thread-pillar h3 {
+  font-family: var(--poly-font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.thread-pillar p {
+  font-size: 0.96rem;
+  color: var(--poly-ink-secondary);
+  line-height: 1.68;
+}
+
+.thread-thesis {
+  margin-top: clamp(3rem, 7vh, 5rem);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  background-color: var(--poly-surface-1);
+  border: var(--poly-border-width) solid var(--poly-border-subtle);
+  border-left: 3px solid var(--poly-accent);
+  border-radius: var(--poly-radius-outer);
+}
+
+.thread-thesis blockquote {
+  font-family: var(--poly-font-display);
+  font-size: clamp(1.65rem, 3vw, 2.75rem);
+  font-style: italic;
+  line-height: 1.24;
+  color: var(--poly-ink-primary);
+}
+
+.thread-thesis p {
+  margin-top: 16px;
+  color: var(--poly-ink-secondary);
+  max-width: 66ch;
+}
+
+/* Footer */
+.site-footer {
+  padding-block: 36px;
+  background-color: var(--poly-surface-1);
+  border-top: var(--poly-border-width) solid var(--poly-border-subtle);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.84rem;
+  color: var(--poly-ink-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE — Mobile-First Visual Pacing & Touch Safety (390px / 320px)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .hero__grid,
+  .morph-layout,
+  .section-head,
+  .chapter-row,
+  .thread-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__visual {
+    order: 2;
+  }
+
+  .hero__copy {
+    order: 1;
+  }
+
+  .morph-stage {
+    min-height: auto;
+    padding-block: 72px;
+  }
+
+  .variants-pin {
+    min-height: auto;
+    padding-block: 72px;
+  }
+
+  .variants-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Graceful vertical stack on mobile: avoids horizontal scroll trap */
+  .variants-track {
+    flex-direction: column;
+    padding-inline: var(--wrap-pad);
+    transform: none !important;
+  }
+
+  .variant-slide {
+    flex: 1 1 auto;
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+
+  .variants-progress {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-nav {
+    gap: 14px;
+  }
+
+  .site-nav a {
+    font-size: 0.78rem;
+  }
+
+  .site-nav .nav-hide-sm {
+    display: none;
+  }
+
+  .hero__facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .hero__actions .poly-btn {
+    width: 100%;
+  }
+
+  .morph-controls__row .poly-btn {
+    flex: 1 1 130px;
+  }
+}
+
+/* ==========================================================================
+   MANDATORY REDUCED-MOTION ACCESSIBILITY GATE
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-curtain {
+    clip-path: none !important;
+  }
+}

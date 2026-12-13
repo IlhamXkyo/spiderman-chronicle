@@ -1,0 +1,74 @@
+/* Universal Polymorphic Token Contract — Avant-Atelier x Editorial Chiaroscuro */
+:root,
+[data-archetype="avant-atelier"] {
+  /* 4-Layer Surface Elevation */
+  --poly-surface-0: #07080b;
+  --poly-surface-1: #0e1016;
+  --poly-surface-2: #151822;
+  --poly-surface-3: rgba(18, 21, 30, 0.9);
+
+  /* Ink & Hierarchy */
+  --poly-ink-primary: #f2efe9;
+  --poly-ink-secondary: #a8adba;
+  --poly-ink-muted: #6e7485;
+
+  /* Chromatic Accents (Zero Violet) */
+  --poly-accent: #c81e2b;
+  --poly-accent-soft: rgba(200, 30, 43, 0.16);
+  --poly-accent-ink: #faf8f5;
+  --poly-steel: #2b4c7e;
+  --poly-tungsten: #d4a373;
+  --poly-tungsten-soft: rgba(212, 163, 115, 0.15);
+
+  /* Hairlines & Borders */
+  --poly-border-subtle: rgba(242, 239, 233, 0.09);
+  --poly-border-strong: rgba(242, 239, 233, 0.24);
+  --poly-border-width: 1px;
+
+  /* Concentric Spatial Geometry: R_inner = max(0, R_outer - Padding) */
+  --poly-radius-outer: 6px;
+  --poly-card-pad: 4px;
+  --poly-radius-inner: 2px;
+
+  /* Typography Triad & Fluid Scales */
+  --poly-font-display: 'Cormorant Garamond', Georgia, serif;
+  --poly-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --poly-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --poly-tracking-display: -0.025em;
+  --poly-text-hero: clamp(2.75rem, 6.2vw + 0.75rem, 6.25rem);
+  --poly-text-h2: clamp(1.85rem, 3.4vw + 0.5rem, 3.6rem);
+  --poly-text-h3: clamp(1.35rem, 1.8vw + 0.4rem, 2.1rem);
+  --poly-text-body: clamp(0.98rem, 0.35vw + 0.88rem, 1.12rem);
+
+  /* Shadows & Motion Physics */
+  --poly-shadow-plate: 0 28px 64px -20px rgba(0, 0, 0, 0.72);
+  --poly-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --poly-ease-drawer: cubic-bezier(0.22, 1, 0.36, 1);
+  --poly-dur-press: 50ms;
+  --poly-dur-fast: 160ms;
+  --poly-dur-med: 320ms;
+
+  /* Layout Rhythm */
+  --wrap-max: 1320px;
+  --wrap-pad: clamp(1.25rem, 4vw, 3rem);
+  --nav-h: 68px;
+}
+
+/* Identity shift scoped to the morph stage so Hero keeps Spider-Crimson */
+.morph-section[data-identity="peter"] {
+  --poly-accent: #d4a373;
+  --poly-accent-soft: rgba(212, 163, 115, 0.16);
+}
+
+/* Era accents scoped inside the horizontal variants showcase */
+[data-era="tobey"] {
+  --era-accent: #c84b31;
+}
+
+[data-era="andrew"] {
+  --era-accent: #3d7dca;
+}
+
+[data-era="tom"] {
+  --era-accent: #c81e2b;
+}

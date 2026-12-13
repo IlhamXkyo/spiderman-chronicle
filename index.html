@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id" data-archetype="avant-atelier" data-identity="spiderman">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Di Balik Topeng — Kronik Peter Parker &amp; Spider-Man (2002–2026)</title>
+  <meta name="description" content="Biografi visual dan scrollytelling Peter Parker serta tiga varian utama Spider-Man: Tobey Maguire, Andrew Garfield, dan Tom Holland dari awal hingga Avengers: Doomsday.">
+  <meta name="theme-color" content="#07080b">
+  <meta property="og:title" content="Di Balik Topeng — Kronik Peter Parker & Spider-Man">
+  <meta property="og:description" content="Perjalanan Peter Parker dan Spider-Man melintasi tiga semesta dari 2002 hingga gerbang Avengers: Doomsday.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hero-nyc.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Loncat ke isi utama</a>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand-mark" href="#beranda" aria-label="Di Balik Topeng — Beranda">
+        <svg class="brand-mark__emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/>
+          <path d="M12 2.5v19M2.5 12h19M5.2 5.2l13.6 13.6M18.8 5.2L5.2 18.8"/>
+        </svg>
+        <span>Di Balik Topeng</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi bab">
+        <a href="#dualitas">Dualitas</a>
+        <a href="#kronik">Kronik</a>
+        <a href="#varian">Tiga Varian</a>
+        <a href="#benang-merah" class="nav-hide-sm">Benang Merah</a>
+      </nav>
+    </div>
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-rail__fill" id="read-progress"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. HERO: Multi-Plane Parallax -->
+    <section class="hero" id="beranda" aria-labelledby="hero-heading">
+      <div class="hero__ambient" data-parallax-speed="-0.18" aria-hidden="true"></div>
+      <svg class="hero__web-layer" data-parallax-speed="-0.32" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+        <g stroke="rgba(242,239,233,0.18)" stroke-width="1">
+          <line x1="1180" y1="120" x2="1440" y2="0"/>
+          <line x1="1180" y1="120" x2="1440" y2="380"/>
+          <line x1="1180" y1="120" x2="920" y2="900"/>
+          <line x1="1180" y1="120" x2="480" y2="900"/>
+          <line x1="1180" y1="120" x2="180" y2="280"/>
+          <line x1="1180" y1="120" x2="720" y2="0"/>
+          <circle cx="1180" cy="120" r="140"/>
+          <circle cx="1180" cy="120" r="290"/>
+          <circle cx="1180" cy="120" r="470"/>
+          <circle cx="1180" cy="120" r="680"/>
+        </g>
+      </svg>
+
+      <div class="wrap hero__grid">
+        <div class="hero__copy" data-parallax-speed="0.08">
+          <span class="kicker">Arsip Biografi · 2002–2026</span>
+          <h1 id="hero-heading" class="display-title hero__title">
+            Peter Parker<br><em>dan Bayangan</em><br>Spider-Man
+          </h1>
+          <p class="lead">
+            Satu remaja Queens, tiga semesta layar lebar, dan pengorbanan yang terus berulang dari jaring pertama hingga ambang <em>Avengers: Doomsday</em>.
+          </p>
+          <div class="hero__actions">
+            <a class="poly-btn poly-btn--primary" href="#dualitas">Mulai Perjalanan</a>
+            <a class="poly-btn" href="#varian">Lihat Tiga Varian</a>
+          </div>
+          <div class="hero__facts" aria-label="Ringkasan era">
+            <div>
+              <span class="fact-item__val">3</span>
+              <span class="fact-item__label">Varian Utama</span>
+            </div>
+            <div>
+              <span class="fact-item__val">2002–2026</span>
+              <span class="fact-item__label">Rentang Kisah</span>
+            </div>
+            <div>
+              <span class="fact-item__val">1</span>
+              <span class="fact-item__label">Benang Merah</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual" data-parallax-speed="-0.12">
+          <div class="cinema-plate hero__plate">
+            <img src="assets/img/hero-nyc.jpg" alt="Spider-Man berjongkok di atas atap batu Manhattan di malam hujan" width="1280" height="800" loading="eager">
+          </div>
+          <div class="hero__skyline-accent" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. REVERSIBLE SCROLLYTELLING: Peter Parker <-> Spider-Man -->
+    <section class="morph-section" id="dualitas" aria-labelledby="morph-heading" data-state="ready">
+      <div class="morph-stage" id="morph-pin">
+        <div class="wrap morph-layout">
+          <div class="morph-portrait-wrap">
+            <div class="morph-frame" aria-live="polite">
+              <div class="morph-layer morph-layer--peter">
+                <img src="assets/img/morph-peter.jpg" alt="Potret Peter Parker di kamar gelap apartemen Queens dengan cahaya lampu hangat" width="960" height="1200">
+              </div>
+              <div class="morph-layer morph-layer--spidey" id="morph-spidey-layer">
+                <img src="assets/img/morph-spidey.jpg" alt="Potret Spider-Man mengenakan topeng jaring merah-biru di tengah malam hujan New York" width="960" height="1200">
+              </div>
+              <div class="morph-seam" id="morph-seam" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="morph-copy">
+            <span class="kicker" id="morph-kicker">Identitas Ganda · Peter Parker</span>
+            <h2 id="morph-heading" class="display-title">
+              Dua Wajah,<br><em>Satu Beban</em>
+            </h2>
+
+            <div class="morph-panels">
+              <article class="morph-panel" id="panel-peter" data-state="active">
+                <h3>Peter Parker — Manusia di Balik Lensa</h3>
+                <p class="lead">
+                  Di balik kecepatan dan kekuatan super, ia tetap pemuda yang menunggak sewa apartemen, takut mengecewakan Bibi May, dan sering datang terlambat ke hidup orang-orang yang dicintainya. Setiap luka fisik bisa pulih, tetapi rasa bersalah tinggal paling lama.
+                </p>
+              </article>
+
+              <article class="morph-panel" id="panel-spidey" data-state="inactive">
+                <h3>Spider-Man — Janji yang Tidak Pernah Padam</h3>
+                <p class="lead">
+                  Begitu topeng dikenakan, ketakutan pribadi dikesampingkan. Ia melompat ke tengah bahaya bukan karena kebal, melainkan karena ia tahu persis bagaimana rasanya kehilangan seseorang ketika mampu menolong namun memilih diam.
+                </p>
+              </article>
+            </div>
+
+            <div class="morph-controls">
+              <div class="morph-controls__row">
+                <button type="button" class="poly-btn" id="btn-to-peter" aria-pressed="true">Sisi Peter Parker</button>
+                <button type="button" class="poly-btn" id="btn-to-spidey" aria-pressed="false">Sisi Spider-Man</button>
+              </div>
+              <div class="morph-slider-wrap">
+                <label class="poly-mono" for="morph-range" style="font-size:0.74rem;color:var(--poly-ink-muted);">Transformasi</label>
+                <input class="morph-slider" id="morph-range" type="range" min="0" max="100" value="0" aria-label="Geser transformasi antara Peter Parker dan Spider-Man">
+                <span class="morph-meter" id="morph-pct">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SCROLL-TRIGGERED BIOGRAPHY: Lika-Liku 2002 sampai Doomsday -->
+    <section class="chronicle-section" id="kronik" aria-labelledby="kronik-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Lika-Liku Biografi</span>
+            <h2 id="kronik-heading" class="display-title">Dari Gigitan Laba-Laba hingga <em>Doomsday</em></h2>
+          </div>
+          <p class="lead">
+            Kisah Spider-Man tidak pernah tentang kejayaan tanpa cela. Setiap kemenangan di langit New York hampir selalu dibayar dengan kehancuran kecil di kehidupan pribadi Peter Parker.
+          </p>
+        </div>
+
+        <div class="chapters-list">
+          <article class="chapter-row reveal-curtain" data-chapter>
+            <div class="chapter-row__year">2002 · Awal</div>
+            <h3 class="chapter-row__title">Queens, Gigitan Laba-Laba, dan Duka Pertama</h3>
+            <div>
+              <p class="chapter-row__text">
+                Seorang siswa pendiam yang gemar sains tiba-tiba memiliki refleks dan kekuatan melampaui manusia biasa. Awalnya kekuatan itu tampak seperti jalan keluar dari kemiskinan dan ejekan, hingga satu keputusan egois membiarkan perampok kabur merenggut nyawa sosok ayah angkatnya.
+              </p>
+              <p class="chapter-row__quote">Dari penyesalan itulah kompas moral Spider-Man lahir selamanya.</p>
+            </div>
+          </article>
+
+          <article class="chapter-row reveal-curtain" data-chapter>
+            <div class="chapter-row__year">2004–2014</div>
+            <h3 class="chapter-row__title">Harga dari Sebuah Rahasia</h3>
+            <div>
+              <p class="chapter-row__text">
+                Menjaga identitas rahasia berarti terus berbohong kepada orang terdekat. Peter kehilangan pekerjaan, kuliah berantakan, bahkan harus merelakan cinta sejati demi menjauhkan mereka dari bidikan musuh seperti Green Goblin, Doctor Octopus, dan Electro.
+              </p>
+            </div>
+          </article>
+
+          <article class="chapter-row reveal-curtain" data-chapter>
+            <div class="chapter-row__year">2016–2021</div>
+            <h3 class="chapter-row__title">Warisan Mentor dan Retaknya Multiverse</h3>
+            <div>
+              <p class="chapter-row__text">
+                Di semesta modern, Peter belajar bahwa menjadi pahlawan bukan sekadar mengenakan kostum canggih pemberian Tony Stark. Ketika identitasnya terbongkar ke seluruh dunia dan mantra Doctor Strange merobek batas realitas, ia dipaksa menerima kehilangan Bibi May serta menghapus keberadaan dirinya sendiri dari ingatan semua orang yang ia sayangi.
+              </p>
+            </div>
+          </article>
+
+          <article class="chapter-row reveal-curtain" data-chapter>
+            <div class="chapter-row__year">2026 · Kini</div>
+            <h3 class="chapter-row__title">Brand New Day &amp; Ambang Avengers: Doomsday</h3>
+            <div>
+              <p class="chapter-row__text">
+                Memasuki <em>Brand New Day</em>, Peter Parker kembali ke titik nol: hidup seorang diri di apartemen sempit, menjahit kostum klasiknya sendiri, dan menjaga jalanan New York tanpa jaringan Avengers maupun teknologi Stark. Namun kesunyian jalanan itu hanyalah tenang sebelum badai—karena ancaman Doctor Doom dan runtuhnya Multiverse dalam <em>Avengers: Doomsday</em> menuntut pengorbanan terbesar dari sang pahlawan yang paling sering berdiri sendirian.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HORIZONTAL SCROLL: 3 Varian Utama -->
+    <section class="variants-section" id="varian" aria-labelledby="varian-heading" data-state="ready">
+      <div class="variants-pin" id="variants-pin">
+        <div class="wrap variants-header">
+          <div>
+            <span class="kicker">Tiga Semesta Utama</span>
+            <h2 id="varian-heading" class="display-title">Tiga Wajah <em>Peter Parker</em></h2>
+          </div>
+          <p class="lead">
+            Berbeda generasi, berbeda luka, berbeda cara menembakkan jaring—namun dipersatukan oleh keberanian yang sama saat berdiri di Patung Liberty.
+          </p>
+        </div>
+
+        <div class="variants-track-viewport">
+          <div class="variants-track" id="variants-track">
+            <!-- Varian 1: Tobey Maguire -->
+            <article class="variant-slide" data-era="tobey">
+              <div class="cinema-plate variant-slide__plate">
+                <img src="assets/img/variant-tobey.jpg" alt="Ilustrasi Spider-Man era Tobey Maguire berayun di antara gedung Manhattan saat senja" width="1280" height="800">
+              </div>
+              <div class="variant-slide__body">
+                <div class="variant-slide__meta">
+                  <span>Earth-96283</span>
+                  <span>2002–2007 · 2021</span>
+                </div>
+                <h3 class="variant-slide__name">Tobey Maguire</h3>
+                <p class="variant-slide__arc">
+                  Potret pahlawan kelas pekerja yang paling tenang namun memikul beban terberat. Ia menahan laju kereta Manhattan dengan tangan kosong, melawan sisi gelap symbiote, dan akhirnya hadir sebagai kakak tertua yang mencegah Peter lain jatuh ke jurang balas dendam.
+                </p>
+                <dl class="variant-specs">
+                  <div>
+                    <dt>Ciri Khas</dt>
+                    <dd>Jaring organik alami &amp; fisik tangguh</dd>
+                  </div>
+                  <div>
+                    <dt>Luka Utama</dt>
+                    <dd>Kematian Paman Ben &amp; Harry Osborn</dd>
+                  </div>
+                  <div>
+                    <dt>Pelajaran Hidup</dt>
+                    <dd>Memilih pengampunan di atas dendam</dd>
+                  </div>
+                  <div>
+                    <dt>Peran Multiverse</dt>
+                    <dd>Kompas moral bagi dua varian lain</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- Varian 2: Andrew Garfield -->
+            <article class="variant-slide" data-era="andrew">
+              <div class="cinema-plate variant-slide__plate">
+                <img src="assets/img/variant-andrew.jpg" alt="Ilustrasi Spider-Man era Andrew Garfield di atas gedung kaca New York saat badai malam" width="1280" height="800">
+              </div>
+              <div class="variant-slide__body">
+                <div class="variant-slide__meta">
+                  <span>Earth-120703</span>
+                  <span>2012–2014 · 2021</span>
+                </div>
+                <h3 class="variant-slide__name">Andrew Garfield</h3>
+                <p class="variant-slide__arc">
+                  Ilmuwan jenius yang lincah, jenaka saat bertarung, tetapi menyimpan duka paling pedih. Kegagalannya menangkap Gwen Stacy di menara jam sempat membuatnya berhenti menahan pukulan, hingga momen penebusan saat ia menyelamatkan MJ di semesta lain memulihkan jiwanya.
+                </p>
+                <dl class="variant-specs">
+                  <div>
+                    <dt>Ciri Khas</dt>
+                    <dd>Web-shooter mekanik &amp; akrobatik tercepat</dd>
+                  </div>
+                  <div>
+                    <dt>Luka Utama</dt>
+                    <dd>Kehilangan Gwen Stacy &amp; Kapten Stacy</dd>
+                  </div>
+                  <div>
+                    <dt>Pelajaran Hidup</dt>
+                    <dd>Harapan tetap hidup meski hati patah</dd>
+                  </div>
+                  <div>
+                    <dt>Peran Multiverse</dt>
+                    <dd>Penyelamat &amp; penyembuh trauma</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- Varian 3: Tom Holland -->
+            <article class="variant-slide" data-era="tom">
+              <div class="cinema-plate variant-slide__plate">
+                <img src="assets/img/variant-tom.jpg" alt="Ilustrasi Spider-Man era Tom Holland berdiri sendiri di atap bersalju New York saat senja" width="1280" height="800">
+              </div>
+              <div class="variant-slide__body">
+                <div class="variant-slide__meta">
+                  <span>Earth-199999</span>
+                  <span>2016–2026</span>
+                </div>
+                <h3 class="variant-slide__name">Tom Holland</h3>
+                <p class="variant-slide__arc">
+                  Memulai perjalanan di bawah bayang-bayang Avengers, lalu ditempa habis-habisan hingga kehilangan segalanya—Bibi May, MJ, Ned, bahkan namanya sendiri. Di <em>Brand New Day</em> menuju <em>Avengers: Doomsday</em>, ia berdiri sebagai Spider-Man sejati yang murni mengandalkan tekad dan kecerdasannya sendiri.
+                </p>
+                <dl class="variant-specs">
+                  <div>
+                    <dt>Ciri Khas</dt>
+                    <dd>Adaptif, dari Stark Tech ke kostum jahitan tangan</dd>
+                  </div>
+                  <div>
+                    <dt>Luka Utama</dt>
+                    <dd>Wafatnya Bibi May &amp; dilupakan seluruh dunia</dd>
+                  </div>
+                  <div>
+                    <dt>Pelajaran Hidup</dt>
+                    <dd>Tanggung jawab tanpa mengharap pengakuan</dd>
+                  </div>
+                  <div>
+                    <dt>Gerbang 2026</dt>
+                    <dd>Pilar jalanan menuju krisis <em>Doomsday</em></dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="wrap variants-progress" aria-hidden="true">
+          <span class="poly-mono" style="font-size:0.74rem;color:var(--poly-ink-muted);">Earth-96283</span>
+          <div class="variants-progress__bar">
+            <div class="variants-progress__fill" id="variants-progress-fill"></div>
+          </div>
+          <span class="poly-mono" style="font-size:0.74rem;color:var(--poly-ink-muted);">Earth-199999</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SATU BENANG MERAH & DOOMSDAY -->
+    <section class="thread-section" id="benang-merah" aria-labelledby="thread-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Satu Benang Merah</span>
+            <h2 id="thread-heading" class="display-title">Mengapa Setiap <em>Peter Parker</em> Selalu Bangkit</h2>
+          </div>
+          <p class="lead">
+            Dari jaring organik Tobey, duka Andrew, hingga kesunyian Tom di ambang <em>Doomsday</em>, ada satu benang merah yang tidak pernah putus di semua semesta.
+          </p>
+        </div>
+
+        <div class="thread-plate-wrap">
+          <div class="cinema-plate thread-plate reveal-curtain" data-parallax-speed="-0.06">
+            <img src="assets/img/doomsday-horizon.jpg" alt="Tiga siluet Spider-Man berdiri di atas atap New York menatap retakan langit Multiverse menuju Avengers Doomsday" width="1440" height="810" loading="lazy">
+          </div>
+        </div>
+
+        <div class="thread-grid">
+          <article class="thread-pillar">
+            <h3>Kekuatan Tanpa Hak Istimewa</h3>
+            <p>
+              Tidak ada Peter Parker yang hidup nyaman karena kekuatannya. Setiap kali Spider-Man menyelamatkan kota, Peter Parker justru kehilangan waktu, pekerjaan, atau orang yang ia cintai.
+            </p>
+          </article>
+
+          <article class="thread-pillar">
+            <h3>Pilihan untuk Tidak Menjadi Pahit</h3>
+            <p>
+              Ketiganya pernah berada satu inci dari kegelapan: balas dendam, keputusasaan, dan amarah. Yang menjadikan mereka Spider-Man adalah keputusan sadar untuk tetap memilih belas kasih.
+            </p>
+          </article>
+
+          <article class="thread-pillar">
+            <h3>Siap Menatap Doomsday Sendirian</h3>
+            <p>
+              Saat Multiverse bergetar menuju <em>Avengers: Doomsday</em>, bahkan ketika dunia lupa siapa Peter Parker, topeng merah-biru itu tetap turun ke jalanan untuk menolong satu orang lagi.
+            </p>
+          </article>
+        </div>
+
+        <div class="thread-thesis">
+          <blockquote>
+            “Dengan kekuatan besar, selalu datang tanggung jawab besar—bukan saat seluruh dunia bertepuk tangan, melainkan saat tidak ada satu pun yang tahu siapa dirimu di balik topeng.”
+          </blockquote>
+          <p>
+            Itulah satu benang merah yang menyatukan Tobey Maguire, Andrew Garfield, dan Tom Holland: Spider-Man bisa siapa saja, tetapi Peter Parker selalu memilih menanggung luka agar orang lain bisa pulang dengan selamat.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span>Di Balik Topeng — Arsip Editorial Peter Parker &amp; Spider-Man (2002–2026)</span>
+      <a href="#beranda" class="poly-mono" style="font-size:0.78rem;">Kembali ke atas</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
